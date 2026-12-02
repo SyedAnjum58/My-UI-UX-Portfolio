@@ -3,81 +3,543 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Anjum Begam | Portfolio</title>
+<title>Anjum Begam | UI/UX Designer</title>
+
 <style>
-*{margin:0;padding:0;box-sizing:border-box;scroll-behavior:smooth}
-body{font-family:Arial,sans-serif;background:#10101b;color:white}
-header{padding:25px 8%;display:flex;justify-content:space-between;align-items:center;background:#181827}
-header h2{color:#b69cff}
-nav a{color:white;text-decoration:none;margin:10px}
-section{padding:75px 10%;min-height:60vh}
-.hero{min-height:85vh;display:flex;flex-direction:column;justify-content:center}
-h1{font-size:48px;margin:15px 0}
-h1 span,h2{color:#b69cff}
-p{color:#ccc;line-height:1.8;margin:15px 0}
-.btn{display:inline-block;background:#9b7cff;color:white;padding:13px 25px;border-radius:25px;text-decoration:none;margin-top:15px}
-.card{background:#202033;padding:25px;border-radius:15px;margin:15px 0}
-footer{text-align:center;padding:30px;background:#181827}
-@media(max-width:600px){header{flex-direction:column;gap:15px}nav a{margin:5px}h1{font-size:36px}}
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #070d20;
+    color: #fff;
+    overflow-x: hidden;
+}
+
+:root {
+    --blue: #258cff;
+    --green: #a6ed37;
+    --cyan: #21d4fd;
+    --orange: #ff795d;
+}
+
+header {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    padding: 22px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(7,13,32,.95);
+    z-index: 1000;
+}
+
+.logo {
+    color: var(--cyan);
+    font-size: 24px;
+    font-weight: bold;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin-left: 25px;
+    font-size: 14px;
+    transition: .3s;
+}
+
+nav a:hover {
+    color: var(--green);
+}
+
+section {
+    padding: 110px 8%;
+    min-height: 75vh;
+}
+
+.hero {
+    min-height: 100vh;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 40px;
+    background: radial-gradient(circle at bottom left,#102d68,#070d20 65%);
+}
+
+.tag {
+    color: var(--green);
+    letter-spacing: 3px;
+    font-size: 13px;
+    font-weight: bold;
+    margin-bottom: 20px;
+}
+
+.hero h1 {
+    font-size: clamp(48px,8vw,85px);
+    margin-bottom: 20px;
+}
+
+.hero h1 span {
+    color: var(--cyan);
+}
+
+.hero h3 {
+    font-size: 23px;
+    color: var(--green);
+    margin-bottom: 20px;
+}
+
+.hero p {
+    color: #b8c6e5;
+    line-height: 1.8;
+    max-width: 550px;
+}
+
+.buttons {
+    margin-top: 30px;
+}
+
+.btn {
+    display: inline-block;
+    padding: 14px 25px;
+    border-radius: 30px;
+    background: var(--green);
+    color: #071020;
+    text-decoration: none;
+    font-weight: bold;
+    margin: 5px;
+    transition: .3s;
+}
+
+.btn:hover {
+    transform: translateY(-5px);
+    background: var(--cyan);
+}
+
+.btn-outline {
+    background: transparent;
+    border: 1px solid var(--cyan);
+    color: white;
+}
+
+.profile {
+    width: 320px;
+    height: 390px;
+    border: 3px solid var(--cyan);
+    border-radius: 35px;
+    overflow: hidden;
+    box-shadow: 0 0 35px #168cff55;
+}
+
+.profile img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.heading {
+    font-size: 38px;
+    margin-bottom: 45px;
+}
+
+.heading span {
+    color: var(--cyan);
+}
+
+.education {
+    background: #0a1430;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(230px,1fr));
+    gap: 25px;
+}
+
+.card {
+    padding: 30px;
+    background: linear-gradient(145deg,#102b65,#101a38);
+    border: 1px dashed #5375a5;
+    border-radius: 25px;
+    transition: .3s;
+}
+
+.card:hover {
+    transform: translateY(-10px);
+    border-color: var(--cyan);
+    box-shadow: 0 10px 30px #168cff22;
+}
+
+.card h3 {
+    margin: 15px 0;
+    color: var(--cyan);
+    font-size: 21px;
+}
+
+.card p {
+    color: #c3d1eb;
+    line-height: 1.7;
+    font-size: 14px;
+}
+
+.score {
+    font-size: 42px;
+    color: var(--green);
+    font-weight: bold;
+}
+
+.skills {
+    background: #070d20;
+}
+
+.skill {
+    padding: 22px;
+    border: 1px dashed #526c9d;
+    background: #111e42;
+    border-radius: 15px;
+    font-weight: bold;
+    transition: .3s;
+}
+
+.skill:hover {
+    background: #153a78;
+    transform: scale(1.04);
+}
+
+.projects {
+    background: #0a1430;
+}
+
+.project-img {
+    height: 150px;
+    border-radius: 15px;
+    background: linear-gradient(135deg,#174caa,#17b6d0);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 40px;
+    margin-bottom: 20px;
+}
+
+.about {
+    display: grid;
+    grid-template-columns: 1fr 1.5fr;
+    gap: 50px;
+    align-items: center;
+    background: radial-gradient(circle at left,#102b65,#070d20 65%);
+}
+
+.about-image {
+    width: 100%;
+    max-width: 350px;
+    height: 400px;
+    border-radius: 30px;
+    object-fit: cover;
+    border: 3px solid var(--blue);
+}
+
+.about p {
+    color: #c2d0e9;
+    line-height: 1.9;
+    margin-bottom: 18px;
+}
+
+.achievements {
+    margin-top: 30px;
+    display: flex;
+    gap: 30px;
+    flex-wrap: wrap;
+}
+
+.achievements h2 {
+    color: var(--green);
+    font-size: 30px;
+}
+
+.contact {
+    text-align: center;
+    background: #0a1430;
+}
+
+.contact p {
+    color: #c4d2ed;
+    margin: 15px;
+}
+
+.contact a {
+    color: var(--cyan);
+    text-decoration: none;
+}
+
+footer {
+    text-align: center;
+    padding: 25px;
+    background: #050a17;
+    color: #91a7ce;
+}
+
+@media(max-width:800px) {
+    header {
+        padding: 18px 5%;
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    nav {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 12px;
+    }
+
+    nav a {
+        margin: 0;
+        font-size: 12px;
+    }
+
+    section {
+        padding: 120px 6% 70px;
+    }
+
+    .hero, .about {
+        flex-direction: column;
+        display: flex;
+        text-align: center;
+    }
+
+    .profile {
+        width: 260px;
+        height: 310px;
+    }
+
+    .about-image {
+        height: 320px;
+    }
+
+    .achievements {
+        justify-content: center;
+    }
+}
 </style>
 </head>
+
 <body>
 
 <header>
-<h2>ANJUM BEGAM</h2>
-<nav>
-<a href="#home">Home</a>
-<a href="#about">About</a>
-<a href="#skills">Skills</a>
-<a href="#projects">Projects</a>
-<a href="#contact">Contact</a>
-</nav>
+    <div class="logo">ANJUM.</div>
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#education">Education</a>
+        <a href="#projects">Projects</a>
+        <a href="#skills">Skills</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+    </nav>
 </header>
 
+<!-- HOME -->
 <section class="hero" id="home">
-<p>Hello, welcome to my portfolio!</p>
-<h1>I'm <span>Anjum Begam</span></h1>
-<h2>UI/UX Designer & Web Developer</h2>
-<p>I love creating beautiful designs and user-friendly digital experiences.</p>
-<a class="btn" href="#projects">Explore My Work</a>
+    <div>
+        <div class="tag">✦ HELLO, WELCOME TO MY PORTFOLIO</div>
+        <h1>I'm <span>Anjum</span><br>Begam</h1>
+        <h3>UI/UX Designer & Web Developer</h3>
+        <p>
+            I love creating beautiful designs and user-friendly
+            digital experiences. I turn creative ideas into
+            meaningful interfaces using design and technology.
+        </p>
+        <div class="buttons">
+            <a href="#education" class="btn">My Education</a>
+            <a href="#projects" class="btn btn-outline">View Projects</a>
+        </div>
+    </div>
+
+    <div class="profile">
+        <img src="anjum.jpg" alt="Anjum Begam">
+    </div>
 </section>
 
-<section id="about">
-<h2>About Me</h2>
-<p>I am a Computer Science and Engineering student passionate about UI/UX design and web development. I enjoy creating creative designs and developing responsive websites.</p>
+<!-- EDUCATION -->
+<section class="education" id="education">
+    <div class="tag">✦ EDUCATION</div>
+    <h2 class="heading">Learning, <span>level by level</span></h2>
+
+    <div class="cards">
+        <div class="card">
+            <div class="score">95%</div>
+            <h3>B.Tech – CSE</h3>
+            <p>Computer Science & Engineering</p>
+            <p>RSR Engineering College, Nellore</p>
+            <p>2023–2027</p>
+        </div>
+
+        <div class="card">
+            <div class="score">88%</div>
+            <h3>Intermediate – MPC</h3>
+            <p>Krishna Chaitanya Junior College</p>
+            <p>2021–2023</p>
+        </div>
+
+        <div class="card">
+            <div class="score">100%</div>
+            <h3>SSC</h3>
+            <p>SRK English Medium High School</p>
+            <p>2021</p>
+        </div>
+    </div>
 </section>
 
-<section id="skills">
-<h2>My Skills</h2>
-<div class="card">UI/UX Design – Figma</div>
-<div class="card">Wireframing & Prototyping</div>
-<div class="card">HTML & CSS</div>
-<div class="card">Creative Poster Designing</div>
-<div class="card">Communication & Teamwork</div>
+<!-- PROJECTS -->
+<section class="projects" id="projects">
+    <div class="tag">✦ PROJECTS & INTERNSHIP</div>
+    <h2 class="heading">Things I've <span>designed & built</span></h2>
+
+    <div class="cards">
+        <div class="card">
+            <div class="project-img">🏆</div>
+            <h3>Data Science Internship</h3>
+            <p>Internship experience and course completion certificate.</p>
+        </div>
+
+        <div class="card">
+            <div class="project-img">🎨</div>
+            <h3>Figma Website Designs</h3>
+            <p>UI/UX design concepts, website layouts and creative interfaces.</p>
+        </div>
+
+        <div class="card">
+            <div class="project-img">🖌️</div>
+            <h3>Poster Presentations</h3>
+            <p>Creative poster designing and college presentation work.</p>
+        </div>
+    </div>
 </section>
 
-<section id="projects">
-<h2>My Projects</h2>
-<div class="card">
-<h3>UI/UX Design</h3>
-<p>Creative interface designs and prototypes using Figma.</p>
-</div>
-<div class="card">
-<h3>Web Development</h3>
-<p>Responsive website designs using HTML and CSS.</p>
-</div>
+<!-- SKILLS -->
+<section class="skills" id="skills">
+    <div class="tag">✦ TOOLKIT</div>
+    <h2 class="heading">Skills that turn <span>ideas into interfaces</span></h2>
+
+    <div class="cards">
+        <div class="skill">🎨 Figma UI/UX Design</div>
+        <div class="skill">🐍 Python Fundamentals</div>
+        <div class="skill">💻 HTML & CSS</div>
+        <div class="skill">🖌️ Poster Designing</div>
+        <div class="skill">✨ Wireframing</div>
+        <div class="skill">🌐 Web Development</div>
+    </div>
 </section>
 
-<section id="contact">
-<h2>Contact Me</h2>
-<p>Email: syedanjumbegam@gmail.com</p>
-<p>LinkedIn: <a style="color:#b69cff" href="https://www.linkedin.com/in/anjum-begam-syed-a1402934a/">Visit my profile</a></p>
-<a class="btn" href="mailto:syedanjumbegam@gmail.com">Email Me</a>
+<!-- ABOUT -->
+<section class="about" id="about">
+    <div>
+        <img src="anjum.jpg" class="about-image" alt="Anjum">
+    </div>
+
+    <div>
+        <div class="tag">✦ ABOUT ME</div>
+        <h2 class="heading">
+            Hi, I'm Anjum — <span>I design with logic.</span>
+        </h2>
+
+        <p>
+            Passionate Computer Science and Engineering student
+            with a strong interest in UI/UX Design (Figma),
+            poster designing and data science. I create intuitive,
+            visually engaging designs while applying analytical
+            thinking to solve real-world problems.
+        </p>
+
+        <p>
+            Recognized for academic excellence by securing
+            Class First in every semester and maintaining
+            an outstanding academic record, earning shields
+            and cash awards.
+        </p>
+
+        <p>
+            Presented posters at college and inter-college events,
+            showcasing creativity and research skills, and won
+            First Prize along with cash rewards and certificates.
+        </p>
+
+        <p>
+            Won First Prize in a school Spell Test and actively
+            participated in college hackathons, developing
+            problem-solving and teamwork skills.
+        </p>
+
+        <div class="achievements">
+            <div>
+                <h2>95%</h2>
+                <p>B.Tech score</p>
+            </div>
+            <div>
+                <h2>100%</h2>
+                <p>SSC score</p>
+            </div>
+            <div>
+                <h2>1st</h2>
+                <p>Poster events</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+    <div class="tag">✦ GET IN TOUCH</div>
+    <h2 class="heading">Let's create <span>something amazing!</span></h2>
+
+    <p>I'm interested in UI/UX Design and Web Development opportunities.</p>
+
+    <p>Email:
+        <a href="mailto:syedanjumbegam@gmail.com">
+            syedanjumbegam@gmail.com
+        </a>
+    </p>
+
+    <p>LinkedIn:
+        <a href="https://www.linkedin.com/in/anjum-begam-syed-a1402934a/"
+           target="_blank">
+           View My LinkedIn Profile
+        </a>
+    </p>
+
+    <a href="mailto:syedanjumbegam@gmail.com" class="btn">
+        Contact Me
+    </a>
 </section>
 
 <footer>
-<p>© 2026 Anjum Begam | All Rights Reserved</p>
+    <p>© 2026 Anjum Begam | UI/UX Designer & Web Developer</p>
+    <p>Designed with creativity and passion 💙</p>
 </footer>
+
+<script>
+const cards = document.querySelectorAll('.card, .skill');
+
+const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            entry.target.style.opacity = "1";
+            entry.target.style.transform = "translateY(0)";
+        }
+    });
+}, {threshold: 0.1});
+
+cards.forEach(card => {
+    card.style.opacity = "0";
+    card.style.transform = "translateY(25px)";
+    card.style.transition = "all .7s ease";
+    observer.observe(card);
+});
+</script>
 
 </body>
 </html>
